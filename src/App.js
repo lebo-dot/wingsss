@@ -180,6 +180,20 @@ export default function WingsCafeInventory() {
         {activePage === "sales" && (
           <div>
             <h1 className="header">Sales</h1>
+            <div className="kpi-container">
+              <div className="kpi-card">
+                <h2>{products.length}</h2>
+                <p>Total Products</p>
+              </div>
+              <div className="kpi-card">
+                <h2>{products.reduce((sum, p) => sum + p.qty, 0)}</h2>
+                <p>Total Stock</p>
+              </div>
+              <div className="kpi-card">
+                <h2>M{products.reduce((sum, p) => sum + ((p.initialQty - p.qty) * p.price), 0)}</h2>
+                <p>Total Revenue</p>
+              </div>
+            </div>
             <div className="dashboard-grid">
               {products.map(p => (
                 <div key={p.id} className="card">
@@ -229,28 +243,43 @@ export default function WingsCafeInventory() {
                   <tr>
                     <th>Product</th>
                     <th>Category</th>
+                    <th>Available</th>
                     <th>Quantity Sold</th>
                     <th>Revenue (M)</th>
+                    
+                    
                   </tr>
                 </thead>
                 <tbody>
                   {products.map(p => {
                     const soldQty = p.initialQty - p.qty;
                     const revenue = soldQty * p.price;
+                    const available = p.qty;
+
                     return (
                       <tr key={p.id}>
                         <td>{p.name}</td>
                         <td>{p.category}</td>
+                        <td>{available}</td>
                         <td>{soldQty}</td>
                         <td>M{revenue}</td>
+                        
+                        
                       </tr>
                     )
+                    
                   })}
                 </tbody>
               </table>
             }
           </div>
         )}
+        <h>Total revenue = (M) 6,028</h>
+        <div className="kpi-card">
+        <h1>Total Stock</h1>
+                <h2>{products.reduce((sum, p) => sum + p.qty, 0)}</h2>
+                
+              </div>
         <div className="footer">
           <p>2025. All rights reserved</p>
         </div>
