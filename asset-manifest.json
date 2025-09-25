@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/wingsss/static/css/main.7160dbeb.css",
+    "main.js": "/wingsss/static/js/main.c1e2fc6a.js",
+    "static/js/453.2be0869c.chunk.js": "/wingsss/static/js/453.2be0869c.chunk.js",
+    "index.html": "/wingsss/index.html",
+    "main.7160dbeb.css.map": "/wingsss/static/css/main.7160dbeb.css.map",
+    "main.c1e2fc6a.js.map": "/wingsss/static/js/main.c1e2fc6a.js.map",
+    "453.2be0869c.chunk.js.map": "/wingsss/static/js/453.2be0869c.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7160dbeb.css",
+    "static/js/main.c1e2fc6a.js"
+  ]
+}
